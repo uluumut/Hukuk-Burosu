@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Avukatlar - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>Avukatlar</h4>
+    <a href="{{ url_for('avukat_ekle') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Yeni Avukat
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Uzmanlık</th>
+                        <th>Toplam Dava</th>
+                        <th>Aktif</th>
+                        <th>Tamamlanan</th>
+                        <th>Fatura Toplamı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in avukatlar %}
+                    <tr>
+                        <td class="fw-semibold">{{ a.avukat_adi }}</td>
+                        <td><span class="badge bg-primary-subtle text-primary">{{ a.uzmanlik_alani }}</span></td>
+                        <td>{{ a.toplam_dava }}</td>
+                        <td><span class="badge bg-success">{{ a.aktif_dava }}</span></td>
+                        <td><span class="badge bg-secondary">{{ a.tamamlanan_dava }}</span></td>
+                        <td class="fw-semibold">{{ "{:,.2f}".format(a.toplam_fatura_tutari|float) }} ₺</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">Kayıt bulunamadı.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

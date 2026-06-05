@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Yeni Duruşma - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{{ url_for('durusmalar') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+    <h4 class="mb-0"><i class="bi bi-calendar-plus me-2"></i>Yeni Duruşma Ekle</h4>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Dava <span class="text-danger">*</span></label>
+                <select name="dava_id" class="form-select" required>
+                    <option value="">-- Dava seçiniz --</option>
+                    {% for d in davalar %}
+                    <option value="{{ d.dava_id }}">{{ d.dava_no }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Adliye <span class="text-danger">*</span></label>
+                <select name="adliye_id" class="form-select" required>
+                    <option value="">-- Adliye seçiniz --</option>
+                    {% for a in adliyeler %}
+                    <option value="{{ a.adliye_id }}">{{ a.il }} - {{ a.ad }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Duruşma Tarihi <span class="text-danger">*</span></label>
+                    <input type="date" name="durusma_tarihi" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Duruşma Saati <span class="text-danger">*</span></label>
+                    <input type="time" name="durusma_saati" class="form-control" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Salon No <span class="text-danger">*</span></label>
+                <input type="text" name="salon_no" class="form-control" placeholder="ör. A-101" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Notlar</label>
+                <textarea name="notlar" class="form-control" rows="3" placeholder="Duruşmayla ilgili notlar..."></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Kaydet</button>
+                <a href="{{ url_for('durusmalar') }}" class="btn btn-outline-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

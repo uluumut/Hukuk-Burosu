@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Faturalar - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-receipt me-2"></i>Ödenmemiş Faturalar</h4>
+    <a href="{{ url_for('fatura_ekle') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Yeni Fatura
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Müvekkil</th>
+                        <th>Dava No</th>
+                        <th>Tutar</th>
+                        <th>Fatura Tarihi</th>
+                        <th>Son Ödeme</th>
+                        <th>Gecikme</th>
+                        <th>Durum</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in faturalar %}
+                    <tr class="{% if f.gecikme_gunu and f.gecikme_gunu > 0 %}table-danger{% endif %}">
+                        <td class="fw-semibold">{{ f.muvekkil_adi }}</td>
+                        <td>{{ f.dava_no }}</td>
+                        <td class="fw-semibold">{{ "{:,.2f}".format(f.tutar|float) }} ₺</td>
+                        <td>{{ f.fatura_tarihi }}</td>
+                        <td>{{ f.son_odeme_tarihi }}</td>
+                        <td>
+                            {% if f.gecikme_gunu and f.gecikme_gunu > 0 %}
+                                <span class="badge bg-danger">{{ f.gecikme_gunu }} gün</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if f.odeme_durumu == 'Ödenmedi' %}
+                                <span class="badge bg-danger">{{ f.odeme_durumu }}</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">{{ f.odeme_durumu }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('fatura_odendi', fatura_id=f.fatura_id) }}"
+                                  onsubmit="return confirm('Fatura ödendi olarak işaretlensin mi?')">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-lg"></i> Ödendi
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="text-center text-muted py-4">Ödenmemiş fatura bulunmuyor.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

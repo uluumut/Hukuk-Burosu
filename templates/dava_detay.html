@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}{{ dava.dava_no }} - Dava Detay{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-folder2 me-2"></i>{{ dava.dava_no }}</h4>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('davalar') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Geri
+        </a>
+        {% if dava.durum == 'Devam Ediyor' %}
+        <form method="POST" action="{{ url_for('dava_kapat', dava_id=dava.dava_id) }}"
+              onsubmit="return confirm('Davayı kapatmak istediğinize emin misiniz?')">
+            <button type="submit" class="btn btn-danger btn-sm">
+                <i class="bi bi-x-circle me-1"></i>Davayı Kapat
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Dava Bilgileri -->
+<div class="row g-3 mb-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Dava Bilgileri</div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-6"><span class="text-muted small">Dava No</span><div class="fw-semibold">{{ dava.dava_no }}</div></div>
+                    <div class="col-6"><span class="text-muted small">Tür</span><div>{{ dava.dava_turu }}</div></div>
+                    <div class="col-6"><span class="text-muted small">Mahkeme Dairesi</span><div>{{ dava.mahkeme_dairesi }}</div></div>
+                    <div class="col-6"><span class="text-muted small">Adliye</span><div>{{ dava.adliye_adi }}</div></div>
+                    <div class="col-6"><span class="text-muted small">Açılış Tarihi</span><div>{{ dava.acilis_tarihi }}</div></div>
+                    <div class="col-6"><span class="text-muted small">Durum</span>
+                        <div>
+                            {% if dava.durum == 'Devam Ediyor' %}
+                                <span class="badge bg-success">{{ dava.durum }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ dava.durum }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if dava.aciklama %}
+                    <div class="col-12"><span class="text-muted small">Açıklama</span><div>{{ dava.aciklama }}</div></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white fw-semibold">Müvekkil</div>
+            <div class="card-body">
+                <div class="fw-semibold">{{ dava.muvekkil_adi }}</div>
+                <a href="{{ url_for('muvekkiller') }}" class="btn btn-sm btn-outline-primary mt-2">
+                    <i class="bi bi-person me-1"></i>Profil
+                </a>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-semibold">Sorumlu Avukat</div>
+            <div class="card-body">
+                <div class="fw-semibold">{{ dava.avukat_adi }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Duruşmalar -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold"><i class="bi bi-calendar-event me-2 text-primary"></i>Duruşmalar</span>
+        <a href="{{ url_for('durusma_ekle') }}" class="btn btn-sm btn-outline-primary">+ Ekle</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Tarih</th><th>Saat</th><th>Adliye</th><th>Salon</th><th>Sonuç</th><th>Notlar</th></tr>
+                </thead>
+                <tbody>
+                    {% for d in durusmalar %}
+                    <tr>
+                        <td>{{ d.durusma_tarihi }}</td>
+                        <td>{{ d.durusma_saati }}</td>
+                        <td>{{ d.adliye_adi }}</td>
+                        <td>{{ d.salon_no }}</td>
+                        <td>
+                            {% if d.sonuc == 'Bekleniyor' %}<span class="badge bg-warning text-dark">{{ d.sonuc }}</span>
+                            {% elif d.sonuc == 'Tamamlandı' %}<span class="badge bg-success">{{ d.sonuc }}</span>
+                            {% else %}<span class="badge bg-secondary">{{ d.sonuc }}</span>{% endif %}
+                        </td>
+                        <td class="text-muted small">{{ d.notlar or '-' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-3">Duruşma kaydı yok.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Belgeler -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-paperclip me-2 text-secondary"></i>Belgeler
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Belge Adı</th><th>Tür</th><th>Yükleyen</th><th>Tarih</th></tr>
+                </thead>
+                <tbody>
+                    {% for b in belgeler %}
+                    <tr>
+                        <td>{{ b.belge_adi }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ b.belge_turu }}</span></td>
+                        <td>{{ b.avukat_adi }}</td>
+                        <td>{{ b.yuklenme_tarihi }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">Belge yok.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Faturalar -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold"><i class="bi bi-receipt me-2 text-danger"></i>Faturalar</span>
+        <a href="{{ url_for('fatura_ekle') }}" class="btn btn-sm btn-outline-primary">+ Ekle</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Tutar</th><th>Fatura Tarihi</th><th>Son Ödeme</th><th>Durum</th></tr>
+                </thead>
+                <tbody>
+                    {% for f in faturalar %}
+                    <tr>
+                        <td class="fw-semibold">{{ "{:,.2f}".format(f.tutar|float) }} ₺</td>
+                        <td>{{ f.fatura_tarihi }}</td>
+                        <td>{{ f.son_odeme_tarihi }}</td>
+                        <td>
+                            {% if f.odeme_durumu == 'Ödendi' %}<span class="badge bg-success">{{ f.odeme_durumu }}</span>
+                            {% elif f.odeme_durumu == 'Ödenmedi' %}<span class="badge bg-danger">{{ f.odeme_durumu }}</span>
+                            {% else %}<span class="badge bg-warning text-dark">{{ f.odeme_durumu }}</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">Fatura yok.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

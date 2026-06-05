@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Duruşmalar - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-calendar-event me-2"></i>Yaklaşan Duruşmalar</h4>
+    <a href="{{ url_for('durusma_ekle') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Yeni Duruşma
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Saat</th>
+                        <th>Dava No</th>
+                        <th>Müvekkil</th>
+                        <th>Avukat</th>
+                        <th>Adliye</th>
+                        <th>Salon</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in durusmalar %}
+                    <tr>
+                        <td><span class="badge bg-primary-subtle text-primary fw-semibold">{{ d.durusma_tarihi }}</span></td>
+                        <td>{{ d.durusma_saati }}</td>
+                        <td><a href="{{ url_for('davalar') }}" class="fw-semibold text-decoration-none">{{ d.dava_no }}</a></td>
+                        <td>{{ d.muvekkil_adi }}</td>
+                        <td>{{ d.avukat_adi }}</td>
+                        <td>{{ d.adliye_adi }}</td>
+                        <td>{{ d.salon_no }}</td>
+                        <td>
+                            {% if d.sonuc == 'Bekleniyor' %}
+                                <span class="badge bg-warning text-dark">{{ d.sonuc }}</span>
+                            {% elif d.sonuc == 'Tamamlandı' %}
+                                <span class="badge bg-success">{{ d.sonuc }}</span>
+                            {% elif d.sonuc == 'Ertelendi' %}
+                                <span class="badge bg-info text-dark">{{ d.sonuc }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ d.sonuc }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="text-center text-muted py-4">Yaklaşan duruşma bulunmuyor.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

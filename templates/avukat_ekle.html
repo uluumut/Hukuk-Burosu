@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Yeni Avukat - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{{ url_for('avukatlar') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+    <h4 class="mb-0"><i class="bi bi-person-plus me-2"></i>Yeni Avukat</h4>
+</div>
+<div class="card border-0 shadow-sm" style="max-width:600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">TC Kimlik No <span class="text-danger">*</span></label>
+                <input type="text" name="tc_kimlik" class="form-control font-monospace"
+                       maxlength="11" minlength="11" pattern="\d{11}" required>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Ad <span class="text-danger">*</span></label>
+                    <input type="text" name="ad" class="form-control" required>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Soyad <span class="text-danger">*</span></label>
+                    <input type="text" name="soyad" class="form-control" required>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Baro Sicil No <span class="text-danger">*</span></label>
+                    <input type="text" name="baro_sicil_no" class="form-control" placeholder="ör. KOC-1011" required>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Telefon</label>
+                    <input type="text" name="telefon" class="form-control">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">E-posta <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">İşe Başlama Tarihi <span class="text-danger">*</span></label>
+                    <input type="date" name="ise_baslama_tarihi" class="form-control" required>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Uzmanlık Alanı <span class="text-danger">*</span></label>
+                    <select name="uzmanlik_alani" class="form-select" required>
+                        {% for u in ['Ceza Hukuku','Aile Hukuku','İş Hukuku','Ticaret Hukuku','İdare Hukuku','Hukuk Genel'] %}
+                        <option value="{{ u }}">{{ u }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Kaydet</button>
+                <a href="{{ url_for('avukatlar') }}" class="btn btn-outline-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

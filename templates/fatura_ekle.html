@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Yeni Fatura - Hukuk Bürosu{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{{ url_for('faturalar') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+    <h4 class="mb-0"><i class="bi bi-receipt me-2"></i>Yeni Fatura</h4>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Dava <span class="text-danger">*</span></label>
+                <select name="dava_id" class="form-select" id="davaSelect" required>
+                    <option value="">-- Dava seçiniz --</option>
+                    {% for d in davalar %}
+                    <option value="{{ d.dava_id }}" data-muvekkil="{{ d.muvekkil_id }}">{{ d.dava_no }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Müvekkil ID</label>
+                <input type="number" name="muvekkil_id" class="form-control" id="muvekkil_id_input"
+                       placeholder="Dava seçince otomatik dolar" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tutar (₺) <span class="text-danger">*</span></label>
+                <input type="number" name="tutar" class="form-control" step="0.01" min="1" required>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Fatura Tarihi <span class="text-danger">*</span></label>
+                    <input type="date" name="fatura_tarihi" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Son Ödeme Tarihi <span class="text-danger">*</span></label>
+                    <input type="date" name="son_odeme_tarihi" class="form-control" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Ödeme Durumu</label>
+                <select name="odeme_durumu" class="form-select">
+                    <option value="Ödenmedi">Ödenmedi</option>
+                    <option value="Kısmi Ödeme">Kısmi Ödeme</option>
+                    <option value="Ödendi">Ödendi</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Açıklama</label>
+                <input type="text" name="aciklama" class="form-control" placeholder="ör. Başlangıç avukatlık ücreti">
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Kaydet</button>
+                <a href="{{ url_for('faturalar') }}" class="btn btn-outline-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Dava seçilince müvekkil ID'sini otomatik doldur
+document.getElementById('davaSelect').addEventListener('change', function() {
+    const selected = this.options[this.selectedIndex];
+    document.getElementById("muvekkil_id_input").value = selected.dataset.muvekkil || '';
+});
+</script>
+{% endblock %}
